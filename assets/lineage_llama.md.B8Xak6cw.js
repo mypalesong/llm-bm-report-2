@@ -1,0 +1,34 @@
+import{_ as n,o as s,c as e,ag as l}from"./chunks/framework.IGpihym4.js";const o=JSON.parse('{"title":"Llama Family 연대기 (Meta)","description":"","frontmatter":{},"headers":[],"relativePath":"lineage/llama.md","filePath":"lineage/llama.md","lastUpdated":1774539961000}'),p={name:"lineage/llama.md"};function t(r,a,i,c,d,m){return s(),e("div",null,[...a[0]||(a[0]=[l(`<h1 id="llama-family-연대기-meta" tabindex="-1">Llama Family 연대기 (Meta) <a class="header-anchor" href="#llama-family-연대기-meta" aria-label="Permalink to &quot;Llama Family 연대기 (Meta)&quot;">​</a></h1><h2 id="진화-타임라인" tabindex="-1">진화 타임라인 <a class="header-anchor" href="#진화-타임라인" aria-label="Permalink to &quot;진화 타임라인&quot;">​</a></h2><div class="language- vp-adaptive-theme line-numbers-mode"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span>2023.02 ── LLaMA 1 (7B/13B/33B/65B dense)</span></span>
+<span class="line"><span>    │         └─ 연구 전용 라이선스, 가중치 유출</span></span>
+<span class="line"><span>    │         └─ 공개 데이터만으로 훈련</span></span>
+<span class="line"><span>    │         └─ 오픈 웨이트 LLM 시대 개막</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2023.07 ── Llama 2 (7B/13B/70B)</span></span>
+<span class="line"><span>    │         └─ 최초 상용 라이선스</span></span>
+<span class="line"><span>    │         └─ RLHF Chat 모델</span></span>
+<span class="line"><span>    │         └─ GQA 도입 (70B)</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2023.08 ── Code Llama (7B/13B/34B, 코드 특화)</span></span>
+<span class="line"><span>    │         └─ 100K context infilling</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2024.04 ── Llama 3 (8B/70B)</span></span>
+<span class="line"><span>    │         └─ 새 토크나이저 (128K vocab)</span></span>
+<span class="line"><span>    │         └─ 15T+ 토큰 훈련</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2024.07 ── Llama 3.1 (8B/70B/405B)</span></span>
+<span class="line"><span>    │         └─ 405B: 최대 오픈 dense 모델</span></span>
+<span class="line"><span>    │         └─ 128K context</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2024.09 ── Llama 3.2 (1B/3B edge + 11B/90B multimodal)</span></span>
+<span class="line"><span>    │         └─ 최초 Llama 비전 모델</span></span>
+<span class="line"><span>    │         └─ 모바일/엣지 타겟</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2024.12 ── Llama 3.3 (70B)</span></span>
+<span class="line"><span>    │         └─ 405B 성능에 근접, 70B 사이즈</span></span>
+<span class="line"><span>    │</span></span>
+<span class="line"><span>2025.04 ── ★ Llama 4</span></span>
+<span class="line"><span>              └─ Scout: 17B active / 109B total (16 experts), 10M context</span></span>
+<span class="line"><span>              └─ Maverick: 17B active / 400B total (128 experts)</span></span>
+<span class="line"><span>              └─ 최초 Llama MoE 아키텍처</span></span>
+<span class="line"><span>              └─ 네이티브 멀티모달 (이미지, 단편 영상)</span></span>
+<span class="line"><span>              └─ 실사용 평가는 혼합적 반응</span></span></code></pre><div class="line-numbers-wrapper" aria-hidden="true"><span class="line-number">1</span><br><span class="line-number">2</span><br><span class="line-number">3</span><br><span class="line-number">4</span><br><span class="line-number">5</span><br><span class="line-number">6</span><br><span class="line-number">7</span><br><span class="line-number">8</span><br><span class="line-number">9</span><br><span class="line-number">10</span><br><span class="line-number">11</span><br><span class="line-number">12</span><br><span class="line-number">13</span><br><span class="line-number">14</span><br><span class="line-number">15</span><br><span class="line-number">16</span><br><span class="line-number">17</span><br><span class="line-number">18</span><br><span class="line-number">19</span><br><span class="line-number">20</span><br><span class="line-number">21</span><br><span class="line-number">22</span><br><span class="line-number">23</span><br><span class="line-number">24</span><br><span class="line-number">25</span><br><span class="line-number">26</span><br><span class="line-number">27</span><br><span class="line-number">28</span><br><span class="line-number">29</span><br><span class="line-number">30</span><br><span class="line-number">31</span><br><span class="line-number">32</span><br><span class="line-number">33</span><br><span class="line-number">34</span><br></div></div><h2 id="아키텍처-진화" tabindex="-1">아키텍처 진화 <a class="header-anchor" href="#아키텍처-진화" aria-label="Permalink to &quot;아키텍처 진화&quot;">​</a></h2><table tabindex="0"><thead><tr><th>Version</th><th>Architecture</th><th>Params</th><th>Context</th><th>Key Change</th></tr></thead><tbody><tr><td>LLaMA 1</td><td>Dense</td><td>65B max</td><td>2K</td><td>Foundation</td></tr><tr><td>Llama 2</td><td>Dense + GQA</td><td>70B max</td><td>4K</td><td>상용화</td></tr><tr><td>Llama 3</td><td>Dense + GQA</td><td>70B max</td><td>8K</td><td>128K vocab</td></tr><tr><td>Llama 3.1</td><td>Dense</td><td><strong>405B</strong></td><td>128K</td><td>규모 확장</td></tr><tr><td>Llama 3.2</td><td>Dense + Vision</td><td>90B max</td><td>128K</td><td>멀티모달</td></tr><tr><td>Llama 4</td><td><strong>MoE</strong></td><td>400B/17B active</td><td><strong>10M</strong></td><td>MoE 전환</td></tr></tbody></table><div class="tip custom-block"><p class="custom-block-title">출처</p><p><a href="https://en.wikipedia.org/wiki/Llama_(language_model)" target="_blank" rel="noreferrer">Llama Wikipedia</a> · <a href="https://www.modelanalysis.ai/p/the-evolution-of-metas-llama-llms" target="_blank" rel="noreferrer">Evolution of Meta&#39;s Llama LLMs</a> · <a href="https://www.techtarget.com/whatis/feature/Meta-Llama-4-explained-Everything-you-need-to-know" target="_blank" rel="noreferrer">Llama 4 - TechTarget</a></p></div>`,6)])])}const u=n(p,[["render",t]]);export{o as __pageData,u as default};

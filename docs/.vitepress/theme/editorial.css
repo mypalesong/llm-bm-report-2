@@ -1,0 +1,578 @@
+/* ============================================================
+   Claude Docs Inspired Theme for VitePress
+   Light: editorial paper / Dark: Claude docs style
+   ============================================================ */
+
+/* --- CSS Custom Properties --- */
+:root {
+  /* Typography — clean sans-serif like Claude docs */
+  --vp-font-family-base: 'Inter', 'Noto Serif KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Consolas', 'SF Mono', monospace;
+  --editorial-heading-font: 'Inter', 'Noto Serif KR', -apple-system, sans-serif;
+
+  /* Colors — Light mode: warm paper */
+  --vp-c-brand-1: #c96442;
+  --vp-c-brand-2: #da7b58;
+  --vp-c-brand-3: #b35535;
+  --vp-c-brand-soft: rgba(201, 100, 66, 0.10);
+
+  --paper-bg: #faf9f7;
+  --paper-bg-soft: #f3f1ee;
+  --paper-bg-mute: #eae7e2;
+  --paper-border: #ddd8d0;
+  --paper-text: #1a1a1a;
+  --paper-text-2: #4a4a4a;
+  --paper-text-3: #8a8a8a;
+  --paper-divider: #ddd8d0;
+
+  /* Light mode overrides */
+  --vp-c-bg: var(--paper-bg);
+  --vp-c-bg-soft: var(--paper-bg-soft);
+  --vp-c-bg-mute: var(--paper-bg-mute);
+  --vp-c-text-1: var(--paper-text);
+  --vp-c-text-2: var(--paper-text-2);
+  --vp-c-text-3: var(--paper-text-3);
+  --vp-c-divider: var(--paper-divider);
+  --vp-c-gutter: var(--paper-border);
+
+  --vp-sidebar-bg-color: var(--paper-bg-soft);
+  --vp-nav-bg-color: var(--paper-bg);
+
+  /* Layout */
+  --vp-layout-max-width: 1280px;
+  --doc-content-max-width: 1000px;
+}
+
+/* ============================================================
+   Dark Mode — Claude Docs Style
+   Deep charcoal bg, warm amber/orange accents, soft borders
+   ============================================================ */
+.dark {
+  /* Claude docs dark palette */
+  --paper-bg: #191919;
+  --paper-bg-soft: #222222;
+  --paper-bg-mute: #2a2a2a;
+  --paper-border: #363636;
+  --paper-text: #ececec;
+  --paper-text-2: #a8a8a8;
+  --paper-text-3: #6e6e6e;
+  --paper-divider: #333333;
+
+  /* Claude signature warm accent — amber/terracotta */
+  --vp-c-brand-1: #e8956a;
+  --vp-c-brand-2: #d4845e;
+  --vp-c-brand-3: #f0a67e;
+  --vp-c-brand-soft: rgba(232, 149, 106, 0.12);
+
+  /* VitePress dark overrides */
+  --vp-c-bg: var(--paper-bg);
+  --vp-c-bg-soft: var(--paper-bg-soft);
+  --vp-c-bg-mute: var(--paper-bg-mute);
+  --vp-c-bg-alt: #1e1e1e;
+  --vp-c-text-1: var(--paper-text);
+  --vp-c-text-2: var(--paper-text-2);
+  --vp-c-text-3: var(--paper-text-3);
+  --vp-c-divider: var(--paper-divider);
+  --vp-c-gutter: var(--paper-border);
+
+  --vp-sidebar-bg-color: #1e1e1e;
+  --vp-nav-bg-color: rgba(25, 25, 25, 0.85);
+
+  /* Button colors */
+  --vp-button-brand-bg: #e8956a;
+  --vp-button-brand-hover-bg: #d4845e;
+  --vp-button-brand-active-bg: #c07752;
+  --vp-button-brand-text: #191919;
+
+  --vp-button-alt-bg: #2a2a2a;
+  --vp-button-alt-hover-bg: #333333;
+  --vp-button-alt-text: #ececec;
+
+  /* Custom block / container colors */
+  --vp-custom-block-tip-bg: rgba(232, 149, 106, 0.08);
+  --vp-custom-block-tip-border: rgba(232, 149, 106, 0.35);
+  --vp-custom-block-tip-text: #e8cbb8;
+  --vp-custom-block-tip-code-bg: rgba(232, 149, 106, 0.12);
+
+  --vp-custom-block-warning-bg: rgba(224, 168, 60, 0.08);
+  --vp-custom-block-warning-border: rgba(224, 168, 60, 0.35);
+  --vp-custom-block-warning-text: #e0c890;
+
+  --vp-custom-block-info-bg: rgba(140, 170, 220, 0.08);
+  --vp-custom-block-info-border: rgba(140, 170, 220, 0.30);
+
+  /* Code */
+  --vp-code-bg: #242424;
+  --vp-code-color: #e8956a;
+  --vp-code-block-bg: #1e1e1e;
+}
+
+/* --- Global --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Typography --- */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: var(--editorial-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.vp-doc h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--paper-divider);
+  padding-bottom: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.vp-doc h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--paper-divider);
+  padding-bottom: 0.4rem;
+  margin-top: 2.5rem;
+}
+
+.vp-doc h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  color: var(--paper-text);
+}
+
+.vp-doc p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.15rem;
+  word-break: keep-all;
+}
+
+/* --- Blockquotes — Claude-style callout --- */
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--paper-bg-soft);
+  padding: 0.85rem 1.25rem;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+  color: var(--paper-text-2);
+  border-radius: 0 6px 6px 0;
+}
+
+.vp-doc blockquote p {
+  text-align: left;
+  margin-bottom: 0.5rem;
+}
+
+.vp-doc blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Tables — Claude docs clean style --- */
+.vp-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 1.25rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.vp-doc table thead {
+  background: var(--paper-bg-mute);
+  border-bottom: 2px solid var(--paper-border);
+}
+
+.dark .vp-doc table thead {
+  background: #252525;
+}
+
+.vp-doc table thead th {
+  font-family: var(--editorial-heading-font);
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  color: var(--paper-text-2);
+}
+
+.vp-doc table tbody tr {
+  border-bottom: 1px solid var(--paper-border);
+  transition: background 0.15s ease;
+}
+
+.dark .vp-doc table tbody tr {
+  border-bottom-color: #2e2e2e;
+}
+
+.vp-doc table tbody tr:nth-child(even) {
+  background: var(--paper-bg-soft);
+}
+
+.dark .vp-doc table tbody tr:nth-child(even) {
+  background: #1e1e1e;
+}
+
+.vp-doc table tbody tr:hover {
+  background: var(--vp-c-brand-soft);
+}
+
+.vp-doc table td {
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+}
+
+.vp-doc table td strong {
+  color: var(--vp-c-brand-1);
+}
+
+/* --- Code blocks — dark with warm tint --- */
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  background: var(--paper-bg-mute) !important;
+}
+
+.dark .vp-doc div[class*='language-'] {
+  border-color: #333;
+  background: #1c1c1c !important;
+}
+
+.vp-doc :not(pre) > code {
+  background: var(--paper-bg-mute);
+  border: 1px solid var(--paper-border);
+  border-radius: 4px;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.88em;
+  color: var(--vp-c-brand-1);
+}
+
+.dark .vp-doc :not(pre) > code {
+  background: #282828;
+  border-color: #3a3a3a;
+  color: #e8956a;
+}
+
+/* --- Sidebar --- */
+.VPSidebar {
+  font-size: 0.9rem;
+}
+
+.dark .VPSidebar {
+  border-right-color: #2a2a2a !important;
+}
+
+.VPSidebarItem .text {
+  font-family: var(--editorial-heading-font);
+  font-weight: 500;
+}
+
+.VPSidebarItem.is-active > .item > .indicator {
+  background: var(--vp-c-brand-1) !important;
+}
+
+/* --- Nav bar --- */
+.VPNavBar {
+  border-bottom: 1px solid var(--paper-divider) !important;
+}
+
+.dark .VPNavBar {
+  border-bottom-color: #2a2a2a !important;
+  backdrop-filter: blur(12px);
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--editorial-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* --- Hero section (home page) --- */
+.VPHero .name {
+  font-family: var(--editorial-heading-font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.dark .VPHero .name .clip {
+  background: linear-gradient(135deg, #e8956a 0%, #f0c090 50%, #e8956a 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+.VPHero .text {
+  font-family: var(--editorial-heading-font) !important;
+  font-weight: 600 !important;
+}
+
+.VPHero .tagline {
+  font-size: 1.1rem !important;
+  line-height: 1.7 !important;
+  max-width: 640px;
+  color: var(--paper-text-2) !important;
+}
+
+/* VPFeature cards — Claude card style */
+.VPFeature {
+  border: 1px solid var(--paper-border) !important;
+  background: var(--paper-bg-soft) !important;
+  border-radius: 12px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.dark .VPFeature {
+  border-color: #2e2e2e !important;
+  background: #1e1e1e !important;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1) !important;
+  box-shadow: 0 4px 20px rgba(232, 149, 106, 0.08) !important;
+}
+
+.VPFeature .title {
+  font-family: var(--editorial-heading-font);
+  font-weight: 600;
+}
+
+/* --- Custom containers (tip, warning, etc.) --- */
+.vp-doc .custom-block {
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.vp-doc .custom-block.tip {
+  border-color: var(--vp-c-brand-1);
+}
+
+.dark .vp-doc .custom-block.tip {
+  background: rgba(232, 149, 106, 0.06);
+  border-left: 3px solid #e8956a;
+}
+
+.dark .vp-doc .custom-block.warning {
+  background: rgba(224, 168, 60, 0.06);
+  border-left: 3px solid #e0a83c;
+}
+
+.dark .vp-doc .custom-block.danger {
+  background: rgba(220, 80, 80, 0.06);
+  border-left: 3px solid #dc5050;
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-family: var(--editorial-heading-font);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+/* --- Footer --- */
+.VPFooter {
+  border-top: 1px solid var(--paper-divider) !important;
+}
+
+.dark .VPFooter {
+  border-top-color: #2a2a2a !important;
+}
+
+.VPFooter .message,
+.VPFooter .copyright {
+  font-family: var(--editorial-heading-font);
+  color: var(--paper-text-3);
+}
+
+/* --- Horizontal rules --- */
+.vp-doc hr {
+  border: none;
+  border-top: 1px solid var(--paper-divider);
+  margin: 2rem 0;
+}
+
+/* --- Lists --- */
+.vp-doc ul,
+.vp-doc ol {
+  margin: 0.75rem 0;
+}
+
+.vp-doc li {
+  line-height: 1.75;
+  margin-bottom: 0.3rem;
+}
+
+/* --- Scrollbar (dark mode) --- */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* --- Selection highlight --- */
+.dark ::selection {
+  background: rgba(232, 149, 106, 0.25);
+  color: #fff;
+}
+
+/* --- Print / layout tweaks --- */
+/* --- Content width control (override VitePress scoped styles) --- */
+/*
+  VitePress layout chain:
+  .VPContent (padding-left: sidebar, padding-right: aside-width)
+    > .VPDoc (remaining space)
+      > .container (flex: content + aside)
+        > .content (flex-grow) + .aside (256px fixed)
+
+  Strategy: Override VPContent padding-right to 0, let .container handle
+  the aside placement with flex. This frees up horizontal space for content.
+*/
+
+/* All breakpoints: content-container and vp-doc follow the variable */
+.VPDoc .content-container {
+  max-width: var(--doc-content-max-width, 1000px) !important;
+  transition: max-width 0.25s ease;
+}
+.vp-doc {
+  max-width: var(--doc-content-max-width, 1000px) !important;
+  transition: max-width 0.25s ease;
+}
+
+@media (min-width: 960px) {
+  .VPDoc:not(.has-sidebar) .container {
+    max-width: var(--doc-content-max-width, 1000px) !important;
+  }
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: var(--doc-content-max-width, 1000px) !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Remove VPContent fixed padding-right so content can expand */
+  .VPContent.has-sidebar {
+    padding-right: 0px !important;
+  }
+
+  /* VPDoc takes full remaining width */
+  .VPDoc.has-sidebar.has-aside {
+    padding-right: 16px !important;
+  }
+
+  /* Container: flex, enough room for content + gap + aside */
+  .VPDoc.has-aside .container {
+    max-width: calc(var(--doc-content-max-width, 1000px) + 64px + 256px) !important;
+    justify-content: flex-start !important;
+    transition: max-width 0.25s ease;
+  }
+
+  /* Content: grow to fill, capped by variable */
+  .VPDoc.has-aside .content {
+    max-width: calc(var(--doc-content-max-width, 1000px) + 64px) !important;
+    min-width: 0 !important;
+    flex-grow: 1 !important;
+    flex-shrink: 1 !important;
+    order: 1 !important;
+    transition: max-width 0.25s ease;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: var(--doc-content-max-width, 1000px) !important;
+  }
+
+  /* Aside: fixed width, never shrink, consistent gap */
+  .VPDoc.has-aside .aside {
+    flex-shrink: 0 !important;
+    width: 256px !important;
+    max-width: 256px !important;
+    order: 2 !important;
+    padding-left: 32px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPDoc:not(.has-sidebar) .container {
+    max-width: var(--doc-content-max-width, 1000px) !important;
+  }
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: var(--doc-content-max-width, 1000px) !important;
+  }
+}
+
+/* Subtle gradient overlay */
+.VPContent {
+  background: none;
+}
+
+.dark .VPContent {
+  background: none;
+}
+
+/* --- Strong tags in paragraphs --- */
+.vp-doc p > strong {
+  font-weight: 600;
+  color: var(--paper-text);
+}
+
+.dark .vp-doc p > strong {
+  color: #ececec;
+}
+
+/* --- Link styling --- */
+.dark .vp-doc a {
+  color: #e8956a;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease;
+}
+
+.dark .vp-doc a:hover {
+  border-bottom-color: #e8956a;
+}
+
+/* --- Local search modal dark --- */
+.dark .VPLocalSearchBox .shell {
+  background: #222 !important;
+  border-color: #333 !important;
+}
+
+/* --- Nav social links gap --- */
+.VPNavBarSocialLinks.social-links {
+  margin-right: 4px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .vp-doc h1 {
+    font-size: 1.8rem;
+  }
+
+  .vp-doc h2 {
+    font-size: 1.3rem;
+  }
+
+  .vp-doc p {
+    font-size: 0.95rem;
+  }
+}
